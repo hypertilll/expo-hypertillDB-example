@@ -1,20 +1,14 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { DatabaseProvider } from '@hypertill/db/react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { BookReaderDemo } from './src/BookReaderDemo';
+import { database } from './src/db';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <DatabaseProvider database={database}>
+        <BookReaderDemo />
+      </DatabaseProvider>
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
